@@ -3,8 +3,12 @@ import { stat } from "node:fs/promises";
 import { join } from "node:path";
 import { systemConfig } from "~/server/internal/config/sys-conf";
 import { listDownloads } from "~/server/internal/downloads";
+import aclManager from "~/server/internal/acls";
 
 export default defineEventHandler(async (h3) => {
+  const userId = await aclManager.getUserIdACL(h3, ["read"]);
+  if (!userId) throw createError({ statusCode: 403 });
+
   const filename = getRouterParam(h3, "filename");
 
   const entry = (await listDownloads()).find(
