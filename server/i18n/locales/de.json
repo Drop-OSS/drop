@@ -9,6 +9,7 @@
       "subheader": "Geräte verwalten, die auf Ihr Drop Konto zugreifen dürfen.",
       "title": "Geräte"
     },
+
     "home": {
       "title": "Startseite"
     },
@@ -129,6 +130,11 @@
     "srLoading": "Lade…",
     "tags": "Tags",
     "today": "Heute"
+  },
+  "download": {
+    "header": "Drop herunterladen",
+    "noDownloads": "Momentan sind keine Clients zum Download verfügbar.",
+    "subheader": "Lade dir den Drop Desktop Client runter um Spiele von diesem Server runterzulanden und zu spielen."
   },
   "drop": {
     "desc": "Eine Open-Source-Plattform für die Verteilung von Spielen, die auf Geschwindigkeit, Flexibilität und Ästhetik ausgelegt ist.",

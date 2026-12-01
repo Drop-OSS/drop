@@ -194,6 +194,17 @@
     "tags": "Tags",
     "today": "Today"
   },
+  "download": {
+    "header": "Download Drop",
+    "noDownloads": "No client downloads are available right now.",
+    "os": {
+      "linux": "Linux",
+      "macos": "macOS",
+      "other": "Other",
+      "windows": "Windows"
+    },
+    "subheader": "Get the Drop desktop client to install and play games from this server."
+  },
   "drop": {
     "desc": "An open-source game distribution platform built for speed, flexibility and beauty.",
     "drop": "Drop"
@@ -798,6 +809,7 @@
     },
     "profile": {
       "admin": "Admin Dashboard",
+      "download": "Download client",
       "settings": "Account settings"
     }
   },
