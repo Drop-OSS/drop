@@ -3,4 +3,7 @@
 /desktop
 /backend # go backend
 
-node_modules
+**/node_modules
+
+/.pnpm-store
+**/target
