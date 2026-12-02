@@ -132,8 +132,15 @@
     "today": "Heute"
   },
   "download": {
+    "arch": {
+      "x64": "x64"
+    },
+    "format": {
+      "flatpak": "Jede Distribution"
+    },
     "header": "Drop herunterladen",
     "noDownloads": "Momentan sind keine Clients zum Download verfügbar.",
+    "recommended": "Empfohlen",
     "subheader": "Lade dir den Drop Desktop Client runter um Spiele von diesem Server runterzulanden und zu spielen."
   },
   "drop": {
