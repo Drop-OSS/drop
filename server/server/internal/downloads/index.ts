@@ -1,10 +1,10 @@
 import { logger } from "~/server/internal/logging";
-import type { ClientFile } from "./classify";
 import { listGithubClients, type RemoteClientFile } from "./github";
-import { listLocalClients } from "./local";
+import { listLocalClients, type LocalClientFile } from "./local";
+import type { ClientFile } from "./classify";
 
 export type DownloadEntry =
-  | (ClientFile & { source: "local" })
+  | (LocalClientFile & { source: "local" })
   | (RemoteClientFile & { source: "github" });
 
 function key(file: ClientFile): string {

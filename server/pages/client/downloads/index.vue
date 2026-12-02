@@ -195,7 +195,7 @@ const groups = computed(() =>
 function details(file: (typeof downloads)[number]): string {
   const parts: string[] = [];
   if (file.os !== "other") parts.push(archLabel(file));
-  if ("size" in file) parts.push(formatBytes(file.size));
+  parts.push(formatBytes(file.size));
   return parts.join(" · ");
 }
 
