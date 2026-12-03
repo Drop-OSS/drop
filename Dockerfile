@@ -5,17 +5,14 @@
 FROM node:lts-bookworm-slim AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
 WORKDIR /app
 
-## so corepack knows pnpm's version
+## install exactly the pnpm version from package.json's packageManager field (Node 25+ no longer ships corepack)
+COPY package.json ./
+RUN PNPM_VERSION="$(node -p "require('./package.json').packageManager.split('@')[1].split('+')[0]")" \
+    && npm install -g "pnpm@$PNPM_VERSION"
+
 COPY . .
-## prevent prompt to download
-ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-## setup for offline
-RUN corepack pack
-## don't call out to network anymore
-ENV COREPACK_ENABLE_NETWORK=0
 
 ### INSTALL DEPS ONCE
 FROM base AS deps
@@ -77,7 +74,7 @@ RUN rm -rf /app/torrential
 ##  - p7zip-full: provides the 7z CLI
 ##  - nginx: front-end proxy
 ##  - openssl + ca-certificates: required by Prisma's query engine on Debian
-## pnpm itself is provided by corepack (enabled in the base stage)
+## pnpm itself is provided by npm (enabled in the base stage)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libarchive13 \
     p7zip-full \
