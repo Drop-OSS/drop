@@ -53,6 +53,7 @@ import type { NavigationItem } from "~/types";
 import { platform } from "@tauri-apps/plugin-os";
 import { invoke } from "@tauri-apps/api/core";
 import { UserIcon } from "@heroicons/vue/20/solid";
+import protonLogo from "~/assets/proton-logo.png";
 
 const systemData = await invoke<{
   clientId: string;
@@ -118,7 +119,7 @@ const navigation = computed(() => [
           label: "Proton",
           route: "/settings/compat",
           prefix: "/settings/compat",
-          icon: h("img", { src: "/proton-logo.png" }),
+          icon: h("img", { src: protonLogo }),
         },
       ]
     : []),
