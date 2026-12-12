@@ -94,6 +94,7 @@ COPY --from=build-system /app/server/build/nginx.conf /nginx.conf
 COPY --from=torrential-build /build/torrential/target/release/torrential /usr/bin/
 
 ENV LIBRARY="/library"
+ENV CLIENTS="/clients"
 ENV DATA="/data"
 ENV NGINX_CONFIG="/nginx.conf"
 # Nuxt's port
