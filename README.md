@@ -40,4 +40,4 @@ See our documentation on how to [deploy Drop](https://droposs.org/docs/admin/qui
 Please see the [in-depth contributing guide](https://developer.droposs.org/contributing). The guide includes information on how to set up the project, how to contribute code, how to report issues, and even how to effectively translate Drop.
 
 ## Translation
-Translation files are in [server/i18n/locales](server/i18n/locales) folder. Base on your translation on [en_us.json](server/i18n/locales/en_us.json).
+Translation files are in [server/i18n/locales](server/i18n/locales) folder. Base your translation on [en_us.json](server/i18n/locales/en_us.json).
