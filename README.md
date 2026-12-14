@@ -1,9 +1,7 @@
 <div align="center">
-<img src="https://raw.githubusercontent.com/Drop-OSS/media-sources/refs/heads/main/drop.svg" width="200rem"/>
+<img src="https://raw.githubusercontent.com/Drop-OSS/media-sources/refs/heads/main/drop.svg" width="200"/>
 <h1>Drop</h1>
 </div>
-
-<br/>
 
 <div align="center">
   
@@ -19,10 +17,12 @@
 > [!NOTE]
 > Drop is in maintenance mode. Maintainers will not contribute new large features, but bugs will continue to be fixed and external contributions will continue to be merged.
 
+## What is Drop
+
 Drop is an open-source game distribution platform, similar to GameVault or Steam. It's designed to distribute and share DRM-free games quickly, all while being incredibly flexible, beautiful, and fast.
 
 <div align="center">
-<img src="https://droposs.org/gallery/store.png" width="800rem"/>
+<img src="https://droposs.org/gallery/store.png" width="800"/>
 </div>
 
 ## Philosophy
@@ -40,4 +40,5 @@ See our documentation on how to [deploy Drop](https://droposs.org/docs/admin/qui
 Please see the [in-depth contributing guide](https://developer.droposs.org/contributing). The guide includes information on how to set up the project, how to contribute code, how to report issues, and even how to effectively translate Drop.
 
 ## Translation
+
 Translation files are located in the [server/i18n/locales](server/i18n/locales) folder. Use [en_us.json](server/i18n/locales/en_us.json) as a reference.
