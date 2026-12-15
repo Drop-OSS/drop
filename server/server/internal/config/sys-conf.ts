@@ -3,6 +3,7 @@ import normalizeUrl from "normalize-url";
 class SystemConfig {
   private libraryFolder = process.env.LIBRARY ?? "./.data/library";
   private dataFolder = process.env.DATA ?? "./.data/data";
+  private clientsFolder = process.env.CLIENTS ?? "./.data/clients";
 
   private metadataTimeout = parseInt(process.env.METADATA_TIMEOUT ?? "5000");
 
@@ -48,6 +49,10 @@ class SystemConfig {
 
   getDataFolder() {
     return this.dataFolder;
+  }
+
+  getClientsFolder() {
+    return this.clientsFolder;
   }
 
   getMetadataTimeout() {
