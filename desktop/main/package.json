@@ -19,7 +19,7 @@
     "@tauri-apps/plugin-os": "^2.3.2",
     "@tauri-apps/plugin-shell": "^2.3.3",
     "@types/node": "^25.5.0",
-    "koa": "^2.16.1",
+    "koa": "^3.3.1",
     "markdown-it": "^14.3.3",
     "micromark": "^4.0.1",
     "nuxt": "^4.6.4",
