@@ -37,7 +37,7 @@
         },
         "title": "Uwierzytelnianie dwuskładnikowe",
         "totp": {
-          "description": "TOTP generuje kody jednorazowe, kompletnie offline. Możesz użyć dowolnej aplikacji uwierzytylniającej TOTP",
+          "description": "TOTP generuje kody jednorazowe, kompletnie offline. Możesz użyć dowolnej aplikacji uwierzytelniającej TOTP",
           "disableButton": "Wyłącz",
           "title": "TOTP"
         },
@@ -103,9 +103,9 @@
       },
       "title": "Uwierzytelnianie dwuskładnikowe",
       "totp": {
-        "createDescription": "Użyj swojej aplikacj uwierzytelniającej takiej jak Google Authenticator, Aegis albo Bitwarden, aby dodać uwierzytelnianie dwuskładnikowe (2FA) do swojego konta Drop.",
+        "createDescription": "Użyj swojej aplikacji uwierzytelniającej takiej jak Google Authenticator, Aegis albo Bitwarden, aby dodać uwierzytelnianie dwuskładnikowe (2FA) do swojego konta Drop.",
         "createHint": "Wpisz wygenerowany kod, aby włączyć TOTP",
-        "createTitle": "Skonfiguruj swoją aplikację uwierztylniającą",
+        "createTitle": "Skonfiguruj swoją aplikację uwierzytelniającą",
         "description": "Użyj kodu jednorazowego, aby zalogować się na swoje konto Drop.",
         "title": "TOTP"
       }
@@ -370,7 +370,7 @@
       "numberCores": "({count} rdzeń) | ({count} rdzeń) | ({count} rdzeni)",
       "ramUsage": "Użycie RAM",
       "subheader": "Podsumowanie Instancji",
-      "title": "Pulit",
+      "title": "Pulpit",
       "users": "Użytkownicy",
       "version": "Wersja"
     }
