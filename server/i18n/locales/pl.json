@@ -612,7 +612,7 @@
     },
     "gameCount": "{0} gry | {0} gra | {0} gier",
     "inLib": "W Bibliotece",
-    "launcherOpen": "Otwórz w Programie Uruchamiającym",
+    "launcherOpen": "Otwórz w kliencie Drop",
     "noGames": "Brak gier w bibliotece",
     "notFound": "Gra nie znaleziona",
     "playtime": "Czas gry: {time} godzin",
