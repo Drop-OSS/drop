@@ -9,6 +9,14 @@
       "subheader": "Zarządzaj urządzeniami z dostępem do Twojego konta Drop.",
       "title": "Urządzenia"
     },
+    "hiddenTags": {
+      "none": "Brak tagów",
+      "saveFailed": "Nie można zapisać ukrytych tagów",
+      "title": "Ukryte tagi"
+    },
+    "home": {
+      "title": "Strona główna"
+    },
     "notifications": {
       "all": "Zobacz wszystkie {arrow}",
       "clear": "Wyczyść powiadomienia",
@@ -20,8 +28,37 @@
       "title": "Powiadomienia",
       "unread": "Nieprzeczytane Powiadomienia"
     },
+    "security": {
+      "2fa": {
+        "superlevelHint": {
+          "signin": "Zaloguj się {arrow}",
+          "success": "Masz teraz dostęp do chronionych ustawień.",
+          "title": "Zaloguj się jeszcze raz, żeby mieć dostęp do tych ustawień."
+        },
+        "title": "Uwierzytelnianie dwuskładnikowe",
+        "totp": {
+          "description": "TOTP generuje kody jednorazowe, kompletnie offline. Możesz użyć dowolnej aplikacji uwierzytylniającej TOTP",
+          "disableButton": "Wyłącz",
+          "title": "TOTP"
+        },
+        "webauthn": {
+          "bypassHint": "Pozwala też logować się bez hasła na zgodnych urządzeniach.",
+          "description": "Inaczej znane jako klucze dostępu. Uwierzytelniaj się za pomocą danych biometrycznych, urządzenia, klucza YubiKeys lub dowolnego urządzenia zgodnego z FIDO2.",
+          "manage": "Zarządzaj",
+          "modal": {
+            "description": "Utwórz nowy, albo usuń istniejący klucz z twojego konta.",
+            "new": "Nowy klucz",
+            "tableCreated": "Utworzono",
+            "tableName": "Nazwa",
+            "title": "Klucze WebAuthn"
+          },
+          "title": "WebAuthn"
+        }
+      },
+      "title": "Bezpieczeństwo"
+    },
     "settings": "Ustawienia",
-    "title": "Ustawienia Konta",
+    "title": "Ustawienia konta",
     "token": {
       "acls": "ACLe/zakresy",
       "aclsDesc": "Definiuje zakres uprawnień tego tokena. Unikaj zaznaczania wszystkich uprawnień ACL, jeśli nie są one potrzebne.",
@@ -45,9 +82,34 @@
   },
   "actions": "Akcje",
   "add": "Dodaj",
-  "adminTitle": "Panel Administratora - Drop",
-  "adminTitleTemplate": "{0} - Administrator - Drop",
+  "adminTitle": "Panel administratora - {0}",
+  "adminTitleTemplate": "{0} - Administrator - {1}",
   "auth": {
+    "2fa": {
+      "backToOptions": "{arrow} Wróć do opcji",
+      "description": "Uwierzytelnianie dwuskładnikowe jest włączone dla Twojego konta. Wybierz jedną z poniższych opcji, żeby kontynuować.",
+      "passkey": {
+        "createDescription": "WebAuthn oraz klucze dostępu umożliwiają logowanie lub wykonanie uwierzytelniania dwuskładnikowego za pomocą biometrii lub sprzętowych urządzeń zabezpieczających.",
+        "createTitle": "Utwórz klucz dostępu",
+        "description": "Użyj klucza dostępu, na przykład danych biometrycznych, sprzętowego klucza zabezpieczającego lub innego zgodnego urządzenia, aby zalogować się na swoje konto Drop.",
+        "passkeyNameTag": "Nazwa",
+        "signinButton": "Zaloguj się za pomocą WebAuthn",
+        "title": "WebAuthn"
+      },
+      "success": {
+        "back": "{arrow} Wróć do zabezpieczeń konta",
+        "description": "Drop pomyślnie utworzył i dodał Twoją metodę uwierzytelniania dwuskładnikowego (2FA). Jeśli konfigurujesz 2FA po raz pierwszy, od teraz logowanie do Twojego konta będzie wymagało użycia tej metody.",
+        "title": "Dodano Twoją metodę 2FA!"
+      },
+      "title": "Uwierzytelnianie dwuskładnikowe",
+      "totp": {
+        "createDescription": "Użyj swojej aplikacj uwierzytelniającej takiej jak Google Authenticator, Aegis albo Bitwarden, aby dodać uwierzytelnianie dwuskładnikowe (2FA) do swojego konta Drop.",
+        "createHint": "Wpisz wygenerowany kod, aby włączyć TOTP",
+        "createTitle": "Skonfiguruj swoją aplikację uwierztylniającą",
+        "description": "Użyj kodu jednorazowego, aby zalogować się na swoje konto Drop.",
+        "title": "TOTP"
+      }
+    },
     "callback": {
       "authClient": "Autoryzować klienta?",
       "authorize": "Autoryzuj",
@@ -64,26 +126,29 @@
       "title": "Połącz swojego klienta Drop"
     },
     "confirmPassword": "Potwierdź @:auth.password",
-    "displayName": "Nazwa Wyświetlana",
+    "displayName": "Wyświetlana nazwa",
     "email": "Email",
     "password": "Hasło",
     "register": {
       "confirmPasswordFormat": "Musi być takie samo jak powyżej",
       "emailFormat": "Musi być w formacie uzytkownik{'@'}example.com",
-      "passwordFormat": "Musi mieć conajmniej 8 znaków",
+      "passwordFormat": "Musi mieć co najmniej 8 znaków",
       "subheader": "Wpisz poniżej swoje dane, aby utworzyć swoje konto.",
-      "title": "Stwórz swoje konto Drop",
+      "title": "Utwórz swoje konto Drop",
       "usernameFormat": "Musi mieć co najmniej 5 znaków i małe litery"
     },
     "signin": {
-      "externalProvider": "Zaloguj się za pomocą zewnętrznego dostawcy {arrow}",
+      "externalProvider": "zewnętrzny dostawca",
       "forgot": "Zapomniałeś hasła?",
       "noAccount": "Nie posiadasz konta? Poproś administratora żeby ci je stworzył.",
+      "noAccountProtected": "Ze względów bezpieczeństwa, musisz zalogować się ponownie, aby wykonać bardziej wrażliwe operacje.",
       "or": "LUB",
       "pageTitle": "Zaloguj się do Drop",
       "rememberMe": "Zapamiętaj mnie",
       "signin": "Zaloguj się",
-      "title": "Zaloguj się do swojego konta"
+      "signinWithExternalProvider": "Zaloguj się przez {externalProvider} {arrow}",
+      "title": "Zaloguj się do swojego konta",
+      "titleProtected": "Zaloguj się, aby mieć dostęp do zabezpieczonych operacji"
     },
     "signout": "Wyloguj się",
     "username": "Nazwa Użytkownika"
@@ -92,13 +157,20 @@
   "chars": {
     "arrow": "→",
     "arrowBack": "←",
-    "quoted": "\"\"",
+    "arrowDown": "↓",
+    "arrowUp": "↑",
     "srComma": ", {0}"
   },
   "common": {
     "add": "Dodaj",
-    "cannotUndo": "Ta czynność nie może zostać cofnięta.",
+    "cannotUndo": "Ta operacja nie może zostać cofnięta.",
     "close": "Zamknij",
+    "components": {
+      "multiitem": {
+        "new": "Utwórz nowy: \"{0}\"",
+        "placeholder": "Zacznij pisać..."
+      }
+    },
     "create": "Utwórz",
     "date": "Data",
     "delete": "Usuń",
@@ -116,6 +188,7 @@
     "remove": "Usuń",
     "save": "Zapisz",
     "saved": "Zapisano",
+    "select": "Wybierz",
     "servers": "Serwery",
     "srLoading": "Ładowanie…",
     "tags": "Tagi",
@@ -159,7 +232,7 @@
       },
       "usernameTaken": "Nazwa użytkownika jest już zajęta."
     },
-    "backHome": "{arrow} Powrót do domu",
+    "backHome": "{arrow} Powrót do strony głównej",
     "externalUrl": {
       "subtitle": "Ta wiadomość jest widoczna tylko dla administratorów.",
       "title": "Dostęp poprzez inny EXTERNAL_URL. Proszę sprawdzić dokumentację."
@@ -244,6 +317,7 @@
   "footer": {
     "about": "O",
     "aboutDrop": "O Drop",
+    "api": "Dokumentacja API",
     "comparison": "Porównanie",
     "docs": {
       "client": "Dokumentacja Klienta",
@@ -263,10 +337,11 @@
   "header": {
     "admin": {
       "admin": "Administrator",
-      "home": "Strona Główna",
+      "home": "Pulpit",
       "library": "Biblioteka",
       "metadata": "Metadane",
       "settings": {
+        "general": "Ogólne ustawienia",
         "store": "Sklep",
         "title": "Ustawienia",
         "tokens": "Tokeny API"
@@ -278,21 +353,24 @@
     "openSidebar": "Otwórz menu boczne"
   },
   "helpUsTranslate": "Pomóż nam tłumaczyć Drop {arrow}",
-  "highest": "najwyższe",
   "home": {
     "admin": {
       "activeInactiveUsers": "Aktywni/nieaktywni użytkownicy",
       "activeUsers": "Aktywni użytkownicy",
       "allVersionsCombined": "Wszystkie wersje łącznie",
+      "availableRam": "({usedRam} / {totalRam})",
       "biggestGamesOnServer": "Największe gry na serwerze",
       "biggestGamesToDownload": "Największe gry do pobrania",
+      "cpuUsage": "Użycie CPU",
       "games": "Gry",
       "goToUsers": "Idź do użytkowników",
       "inactiveUsers": "Nieaktywni użytkownicy",
       "latestVersionOnly": "Tylko najnowsza wersja",
       "librarySources": "Źródła biblioteki",
+      "numberCores": "({count} rdzeń) | ({count} rdzeń) | ({count} rdzeni)",
+      "ramUsage": "Użycie RAM",
       "subheader": "Podsumowanie Instancji",
-      "title": "Strona Główna",
+      "title": "Pulit",
       "users": "Użytkownicy",
       "version": "Wersja"
     }
@@ -303,6 +381,10 @@
     "admin": {
       "detectedGame": "Drop wykrył że masz nowe gry do zaimportowania.",
       "detectedVersion": "Drop wykrył że masz nowe wersje tej gry do zaimportowania.",
+      "fileExtSelector": {
+        "add": "Dodaj \"{0}\"",
+        "noSelected": "Nie wybrano rozszerzeń."
+      },
       "game": {
         "addAgeRating": "Dodaj kategorię",
         "addCarouselNoImages": "Brak obrazów do dodania.",
@@ -318,20 +400,24 @@
         "editGameName": "Nazwa Gry",
         "editReleaseDate": "Data Wydania",
         "imageCarousel": "Karuzela Obrazów",
-        "imageCarouselDescription": "Dostosuj, jakie zdjęcia i w jakiej kolejności są wyświetlane na stronie sklepu.",
-        "imageCarouselEmpty": "Nie dodano jeszcze żadnych zdjęć do karuzeli.",
+        "imageCarouselDescription": "Dostosuj, jakie obrazy i w jakiej kolejności są wyświetlane na stronie sklepu.",
+        "imageCarouselEmpty": "Nie dodano jeszcze żadnych obrazów do karuzeli.",
         "imageLibrary": "Biblioteka Obrazów",
         "imageLibraryDescription": "Należy pamiętać, że wszystkie przesłane obrazy są dostępne dla wszystkich użytkowników za pośrednictwem narzędzi programistycznych przeglądarki.",
         "removeAgeRating": "Usuń",
-        "removeImageCarousel": "Usuń zdjęcie",
+        "removeImageCarousel": "Usuń obraz",
         "setBanner": "Ustaw jako baner",
-        "setCover": "Ustaw jako okładke"
+        "setCover": "Ustaw jako okładkę"
       },
       "gameLibrary": "Biblioteka Gier",
+      "gameSelector": {
+        "hint": "Wpisz przynajmniej 4 znaki, aby uzyskać wynik"
+      },
       "import": {
         "bulkImportDescription": "Na tej stronie nie zostaniesz przekierowany do zadania importowania, więc możesz importować wiele gier po kolei.",
         "bulkImportTitle": "Tryb importu zbiorczego",
         "import": "Importuj",
+        "importAs": "Importuj jako",
         "link": "Importuj {arrow}",
         "loading": "Ładowanie wyników gry…",
         "search": "Szukaj",
@@ -342,46 +428,62 @@
         "selectGameSearch": "Wybierz grę",
         "selectPlatform": "Wybierz platformę…",
         "version": {
-          "advancedOptions": "Zaawansowane opcje",
-          "import": "Zaimportuj wersje",
+          "displayName": "Wyświetlana nazwa",
+          "displayNameDesc": "Opcjonalnie ustaw wyświetlaną nazwę wersji. Jeśli nie zostanie ustawiona, użyta zostanie nazwa z rozwijanej listy.",
+          "displayNamePlaceholder": "Moja nowa wersja",
+          "import": "Zaimportuj wersję",
           "installDir": "(katalog_instalacji)/",
-          "launchCmd": "Plik wykonywalny/polecenie uruchomienia gry",
-          "launchDesc": "Plik wykonywalny do uruchomienia gry",
+          "launchCmd": "Plik wykonywalny/polecenie uruchamiania gry",
+          "launchDesc": "Plik wykonywalny do uruchamiania gry",
           "launchPlaceholder": "gra.exe",
           "loadingVersion": "Ładowanie metadanych wersji…",
-          "noAdv": "Brak zaawansowanych opcji dla tej konfiguracji.",
+          "noLaunches": "Nie dodano żadnych konfiguracji uruchamiania.",
+          "noNameProvided": "Nie podano nazwy.",
+          "noSetups": "Nie dodano żadnych konfiguracji instalacji.",
           "noVersions": "Brak wersji do zaimportowania",
           "platform": "Platforma wersji",
           "setupCmd": "Plik wykonywalny/polecenie instalacji gry",
           "setupDesc": "Uruchamiany raz po zainstalowaniu gry",
           "setupMode": "Tryb instalacji",
           "setupModeDesc": "Po włączeniu, ta wersja nie posiada polecenia uruchamiania i po prostu uruchamia plik wykonywalny na komputerze użytkownika. Przydatne w przypadku gier, które dystrybuują tylko instalator, a nie pliki przenośne.",
-          "setupPlaceholder": "instalator.exe",
-          "umuLauncherId": "ID UMU Launcher",
-          "umuOverride": "Nadpisz ID Gry UMU Launcher",
-          "umuOverrideDesc": "Domyślnie Drop używa identyfikatora non-ID podczas uruchamiania z pomocą UMU Launcher. Aby uzyskać odpowiednie poprawki dla niektórych gier, może być konieczne ręczne ustawienie tego pola.",
           "updateMode": "Tryb aktualizacji",
           "updateModeDesc": "Po włączeniu, te pliki zostaną zainstalowane nad (nadpisując) poprzednią wersją. Jeśli połączonych jest kilka \"trybów aktualizacji\", są one stosowane w kolejności.",
           "version": "Wybierz wersję do zaimportowania"
         },
         "withoutMetadata": "Importuj bez metadanych"
       },
+      "launchRow": {
+        "autosuggestHint": "Automatycznie sugeruj rozszerzenia",
+        "currentDirHint": "Przy uruchamianiu katalog instalacyjny jest ustawiany jako bieżący. Nie jest dodawany na początku polecenia.",
+        "emulatorHint": "W przypadku emulatorów {rom} jest zastępowane poleceniem uruchamiania gry.",
+        "emulatorSelect": "Wybierz nowy emulator",
+        "emulatorTitle": "Emulator",
+        "noEmulatorSelected": "Nie wybrano emulatora"
+      },
+      "launchSelector": {
+        "description": "Wybierz opcję uruchamiania, która będzie pełnić funkcję emulatora dla Twojej nowej opcji uruchamiania.",
+        "noVersions": "Brak zaimportowanych wersji.",
+        "platformFilterHint": "Wyświetlane są tylko konfiguracje uruchamiania dla:",
+        "search": "Wyszukaj emulator",
+        "selectCommand": "Wybierz polecenie uruchamiania",
+        "selectVersions": "Wybierz wersję",
+        "title": "Wybierz opcję uruchamiania"
+      },
       "libraryHint": "Brak skonfigurowanych bibliotek.",
       "libraryHintDocsLink": "Co to oznacza? {arrow}",
+      "massImportTool": "Narzędzie do masowego importowania",
       "metadata": {
         "companies": {
           "action": "Zarządzaj {arrow}",
           "addGame": {
-            "description": "Wybierz grę, którą chcesz dodać do firmy, i zdecyduj, czy powinna być wymieniona jako producent, wydawca, czy jedno i drugie.",
+            "description": "Wybierz grę, którą chcesz dodać do firmy, i zdecyduj, czy powinna być wymieniona jako deweloper, wydawca, czy jedno i drugie.",
             "developer": "Deweloper?",
-            "noGames": "Brak gier do dodania",
             "publisher": "Wydawca?",
             "title": "Połącz grę do tej firmy"
           },
           "description": "Firmy organizują gry według tego, kto je stworzył lub wydał.",
           "editor": {
             "action": "Dodaj Grę {plus}",
-            "descriptionPlaceholder": "{'<'}opis{'>'}",
             "developed": "Stworzone przez",
             "libraryDescription": "Dodawaj, usuwaj lub dostosowuj treści stworzone i/lub wydane przez tę firmę.",
             "libraryTitle": "Biblioteka Gier",
@@ -392,7 +494,7 @@
             "websitePlaceholder": "{'<'}strona{'>'}"
           },
           "modals": {
-            "createDescription": "Stwórz firmę, aby lepiej organizować swoje gry.",
+            "createDescription": "Utwórz firmę, aby lepiej organizować swoje gry.",
             "createFieldDescription": "Opis Firmy",
             "createFieldDescriptionPlaceholder": "Małe studio indie które...",
             "createFieldName": "Nazwa Firmy",
@@ -425,6 +527,27 @@
         }
       },
       "metadataProvider": "Dostawca Metadanych",
+      "nav": {
+        "backPagination": "Poprzednia",
+        "clearAllFilters": "Wyczyść wszystko",
+        "filterCount": "{0} filtrów",
+        "filterLabel": "Filtry",
+        "filters": {
+          "metadata": {
+            "emptyDescription": "Pusty opis",
+            "featured": "Wyróżnione",
+            "noCarousel": "Brak obrazów w karuzeli",
+            "title": "Metadane"
+          },
+          "version": {
+            "available": "Dostępne do importu",
+            "none": "Nie zaimportowano wersji",
+            "title": "Wersje"
+          }
+        },
+        "nextPagination": "Następna",
+        "sortLabel": "Sortuj"
+      },
       "noGames": "Brak zaimportowanych gier",
       "offline": "Drop nie mógł uzyskać dostępu do tej gry.",
       "offlineTitle": "Gra Offline",
@@ -434,6 +557,9 @@
       "sources": {
         "create": "Utwórz źródło",
         "createDesc": "Drop użyje tego źródła, aby uzyskać dostęp do Twojej biblioteki gier i je udostępnić.",
+        "deleteButton": "Usuń źródło",
+        "deleteDesc": "Usunięcie \"{0}\" spowoduje również kaskadowe usunięcie biblioteki, wszystkich jej gier, wszystkich ich wersji i wszystkich ich metadanych. Tej operacji nie można cofnąć.",
+        "deleteTitle": "Usunąć źródło biblioteki?",
         "desc": "Skonfiguruj źródła biblioteki, w których Drop będzie wyszukiwał nowe gry i wersje do zaimportowania.",
         "documentationLink": "Dokumentacja {arrow}",
         "edit": "Edytuj źródło",
@@ -448,7 +574,6 @@
         "link": "Źródła {arrow}",
         "nameDesc": "Nazwa źródła, do celów referencyjnych.",
         "namePlaceholder": "Moje Nowe Źródło",
-        "percentage": "{number}%",
         "sources": "Źródła Biblioteki",
         "totalSpace": "Całkowita przestrzeń",
         "typeDesc": "Typ twojego źródła. Zmienia wymagane opcje.",
@@ -458,20 +583,28 @@
       "subheader": "Gdy dodasz foldery do źródeł biblioteki, Drop je wykryje i poprosi o zaimportowanie. Każda gra musi zostać zaimportowana, zanim będzie można zaimportować jej wersję.",
       "title": "Biblioteki",
       "version": {
-        "delta": "Tryb uaktualnienia",
+        "description": "Wszystkie zaimportowane wersje Twojej gry.",
+        "noSetups": "Nie skonfigurowano żadnej instalacji.",
         "noVersions": "Nie masz dostępnych wersji tej gry.",
-        "noVersionsAdded": "nie dodano żadnych wersji"
-      },
-      "versionPriority": "Priorytet wersji"
+        "setupOnly": "Wersja skonfigurowana w trybie samej instalacji.",
+        "table": {
+          "delta": "Tryb aktualizacji",
+          "launch": "Konfiguracje uruchamiania",
+          "name": "Nazwa (ID)",
+          "path": "Ścieżka",
+          "setup": "Konfiguracje instalacji"
+        },
+        "title": "Wersje"
+      }
     },
     "back": "Wróć do Biblioteki",
     "collection": {
       "addToNew": "Dodaj do nowej kolekcji",
       "collections": "Kolekcje",
-      "create": "Stwórz Kolekcję",
+      "create": "Utwórz kolekcję",
       "createDesc": "Kolekcje mogą pomóc Ci uporządkować swoje gry i ułatwić ich odnajdywanie, zwłaszcza jeśli masz dużą bibliotekę.",
-      "delete": "Usuń Kolekcję",
-      "namePlaceholder": "Nazwa Kolekcji",
+      "delete": "Usuń kolekcję",
+      "namePlaceholder": "Nazwa kolekcji",
       "noCollections": "Brak kolekcji",
       "notFound": "Kolekcja nie znaleziona",
       "subheader": "Dodaj nową kolekcję aby zorganizować swoje gry",
@@ -482,10 +615,10 @@
     "launcherOpen": "Otwórz w Programie Uruchamiającym",
     "noGames": "Brak gier w bibliotece",
     "notFound": "Gra nie znaleziona",
+    "playtime": "Czas gry: {time} godzin",
     "search": "Przeszukaj bibliotekę…",
     "subheader": "Zorganizuj swoje gry w kolekcje, aby mieć do nich łatwy dostęp i mieć dostęp do wszystkich swoich gier."
   },
-  "lowest": "najniższy",
   "news": {
     "article": {
       "add": "Dodaj",
@@ -499,7 +632,7 @@
       "submit": "Zatwierdź",
       "tagPlaceholder": "Dodaj tag…",
       "titles": "Tytuł",
-      "uploadCover": "Prześlij zdjęcie okładki"
+      "uploadCover": "Prześlij obraz okładki"
     },
     "back": "Wróć do Wiadomości",
     "checkLater": "Sprawdź później, czy są jakieś aktualizacje.",
@@ -518,11 +651,30 @@
     "title": "Najnowsze Wiadomości"
   },
   "options": "Opcje",
-  "security": "Bezpieczeństwo",
   "selectLanguage": "Wybierz język",
+  "services": {
+    "nginx": {
+      "description": "Wbudowany prosty serwer reverse proxy łączący wszystkie komponenty Drop.",
+      "title": "NGINX"
+    },
+    "torrential": {
+      "description": "Wewnętrzny serwer pobierania Drop.",
+      "title": "Torrential"
+    }
+  },
   "settings": {
     "admin": {
-      "description": "Skonfiguruj ustawienia Drop",
+      "general": {
+        "applicationLogo": "Logo aplikacji",
+        "customLogo": "Własne logo",
+        "defaultLogo": "Domyślne logo",
+        "logo": "Logo",
+        "serverName": "Nazwa serwera",
+        "serverNameDescription": "Nazwa tego serwera",
+        "serverNamePlaceholder": "Moja instancja Drop",
+        "title": "Ustawienia ogólne",
+        "uploadLogo": "Prześlij logo"
+      },
       "store": {
         "dropGameAltPlaceholder": "Przykładowa ikonka Gry",
         "dropGameDescriptionPlaceholder": "To przykładowa gra. Będzie zastąpiona kiedy zaimportujesz grę.",
@@ -566,30 +718,25 @@
     "welcomeDescription": "Witamy w kreatorze konfiguracji Drop. Poprowadzi Cię on przez proces pierwszej konfiguracji Drop i pokaże, jak to wszystko działa."
   },
   "store": {
-    "about": "O",
     "ageRating": "Kategoria wiekowa",
     "commingSoon": "wkrótce",
-    "developers": "Producentów | Producent | Producentów",
-    "exploreMore": "Odkryj więcej {arrow}",
+    "developers": "Deweloperzy | Deweloper | Deweloperzy",
     "featured": "Wyróżnione",
-    "images": "Zdjęcia Gry",
+    "images": "Obrazy gry",
     "lookAt": "Sprawdź",
-    "noDevelopers": "Brak producentów",
+    "noDevelopers": "Brak deweloperów",
     "noFeatured": "BRAK WYRÓŻNIONYCH GIER",
     "noGame": "BRAK GRY",
-    "noImages": "Brak zdjęć",
+    "noImages": "Brak obrazów",
     "noPublishers": "Brak wydawców.",
     "noTags": "Brak tagów",
-    "openAdminDashboard": "Otwórz w Panelu Administracyjnym",
+    "openAdminDashboard": "Otwórz w Panelu Administratora",
     "openFeatured": "Oznacz gry w Bibliotece Administracyjnej {arrow}",
     "platform": "Platforma | Platforma | Platformy",
     "publishers": "Wydawcy | Wydawca | Wydawcy",
     "rating": "Ocena",
-    "readLess": "Kliknij aby przeczytać mniej",
-    "readMore": "Kliknij aby przeczytać więcej",
     "recentlyAdded": "Ostatnio Dodane",
     "recentlyReleased": "Ostatnio wydane",
-    "recentlyUpdated": "Ostatnio Zaktualizowane",
     "released": "Wydane",
     "reviews": "({0} Ocen)",
     "size": "Rozmiar",
@@ -601,8 +748,7 @@
       "srGames": "Gry",
       "srViewGrid": "Zobacz siatkę"
     },
-    "viewInStore": "Zobacz w Sklepie",
-    "website": "Strona"
+    "viewInStore": "Zobacz w Sklepie"
   },
   "tasks": {
     "admin": {
@@ -610,6 +756,7 @@
       "completedTasksTitle": "Ukończone zadania",
       "dailyScheduledTitle": "Codzienne zaplanowane zadania",
       "execute": "{arrow} Wykonaj",
+      "noActions": "Brak akcji",
       "noTasksRunning": "Brak aktualnie uruchomionych zadań",
       "progress": "{0}%",
       "runningTasksTitle": "Uruchomione zadania",
@@ -623,6 +770,7 @@
         "cleanupSessionsDescription": "Usuwa wygasłe sesje, aby zaoszczędzić miejsce i zapewnić bezpieczeństwo.",
         "cleanupSessionsName": "Wyczyść sesje."
       },
+      "utilityTitle": "Zadania pomocnicze",
       "viewTask": "Zobacz {arrow}",
       "weeklyScheduledTitle": "Zadania zaplanowane tygodniowo"
     }
@@ -649,7 +797,7 @@
       "news": "Wiadomości"
     },
     "profile": {
-      "admin": "Panel Administracyjny",
+      "admin": "Panel Administratora",
       "settings": "Ustawienia konta"
     }
   },
@@ -682,7 +830,7 @@
         "applyAgeRestriction": "Zastosuj ograniczenie wiekowe",
         "bannedRatings": "Zablokowane kategorie wiekowe",
         "createGroup": "Utwórz grupę",
-        "deleteConfirm": "Czy na pewno chcesz usunąć tę grupę? Tej akcji nie można cofnąć.",
+        "deleteConfirm": "Czy na pewno chcesz usunąć tę grupę? Tej operacji nie można cofnąć.",
         "deleteGroup": "Usuń",
         "description": "Zarządzaj grupami użytkowników i ograniczeniami wiekowymi.",
         "descriptionField": "Opis",
