@@ -315,10 +315,10 @@
     }
   },
   "footer": {
-    "about": "O",
-    "aboutDrop": "O Drop",
+    "about": "Drop",
+    "aboutDrop": "O projekcie",
     "api": "Dokumentacja API",
-    "comparison": "Porównanie",
+    "comparison": "Porównanie z podobnymi projektami",
     "docs": {
       "client": "Dokumentacja Klienta",
       "server": "Dokumentacja Serwera"
@@ -336,7 +336,7 @@
   },
   "header": {
     "admin": {
-      "admin": "Administrator",
+      "admin": "Admin",
       "home": "Pulpit",
       "library": "Biblioteka",
       "metadata": "Metadane",
@@ -730,7 +730,7 @@
     "noImages": "Brak obrazów",
     "noPublishers": "Brak wydawców.",
     "noTags": "Brak tagów",
-    "openAdminDashboard": "Otwórz w Panelu Administratora",
+    "openAdminDashboard": "Otwórz w pulpicie administratora",
     "openFeatured": "Oznacz gry w Bibliotece Administracyjnej {arrow}",
     "platform": "Platforma | Platforma | Platformy",
     "publishers": "Wydawcy | Wydawca | Wydawcy",
@@ -797,7 +797,7 @@
       "news": "Wiadomości"
     },
     "profile": {
-      "admin": "Panel Administratora",
+      "admin": "Pulpit administratora",
       "settings": "Ustawienia konta"
     }
   },
