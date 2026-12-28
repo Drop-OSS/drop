@@ -24,9 +24,9 @@ jobs:
             args: "--target aarch64-apple-darwin"
           - platform: "macos-15" # for Intel based macs.
             args: "--target x86_64-apple-darwin"
-          - platform: "ubuntu-22.04" # for Tauri v1 you could replace this with ubuntu-20.04.
+          - platform: "ubuntu-24.04"
             args: ""
-          - platform: "ubuntu-22.04-arm"
+          - platform: "ubuntu-24.04-arm"
             args: "--target aarch64-unknown-linux-gnu"
           - platform: "windows-latest"
             args: ""
@@ -60,7 +60,7 @@ jobs:
           workspaces: "./desktop/src-tauri -> target"
 
       - name: install dependencies (ubuntu only)
-        if: matrix.platform == 'ubuntu-22.04' || matrix.platform == 'ubuntu-22.04-arm' # This must match the platform value defined above.
+        if: matrix.platform == 'ubuntu-24.04' || matrix.platform == 'ubuntu-24.04-arm' # This must match the platform value defined above.
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils
@@ -138,7 +138,7 @@ jobs:
 
   prepare-release-packages:
     needs: publish-tauri
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     outputs:
@@ -203,7 +203,7 @@ jobs:
   publish-aur:
     needs: prepare-release-packages
     if: needs.prepare-release-packages.outputs.prerelease == 'false'
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
