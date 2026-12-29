@@ -3,7 +3,7 @@
     <SelectorLanguageListbox />
     <NuxtLink
       class="mt-1 transition text-blue-500 hover:text-blue-600 text-sm"
-      to="https://translate.droposs.org/engage/drop/"
+      to="https://github.com/Drop-OSS/drop#translation"
       target="_blank"
     >
       <i18n-t
