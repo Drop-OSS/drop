@@ -105,6 +105,23 @@
     "tags": "Marks",
     "today": "Today"
   },
+  "download": {
+    "arch": {
+      "appleSilicon": "Apple Silicon",
+      "x64": "64-bit"
+    },
+    "format": {
+      "flatpak": "Any port in a storm"
+    },
+    "header": "Plunder the Drop Client",
+    "noDownloads": "Arr, the hold be empty! No clients to plunder.",
+    "os": {
+      "other": "Other booty",
+      "windows": "Portholes"
+    },
+    "recommended": "Cap'n's pick",
+    "subheader": "Haul the Drop desktop client aboard yer machine to stow and play games from this here ship."
+  },
   "drop": {
     "desc": "An open-source game distribution platform built for speed, flexibility and beauty, like a swift brigantine!",
     "drop": "Drop"
@@ -473,6 +490,7 @@
     },
     "profile": {
       "admin": "Cap'n's Quarters",
+      "download": "Plunder client",
       "settings": "Account settings, savvy!"
     }
   },

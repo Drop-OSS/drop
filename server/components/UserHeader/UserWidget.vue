@@ -105,6 +105,11 @@ const navigation = computed<NavigationItem[]>(() =>
       route: "/client/code",
       prefix: "",
     },
+    {
+      label: $t("userHeader.profile.download"),
+      route: "/client/downloads",
+      prefix: "",
+    },
   ].filter((e) => e !== undefined),
 );
 </script>
