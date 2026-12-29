@@ -222,6 +222,12 @@ export default defineNuxtConfig({
         file: "it.json",
       },
       {
+        code: "pl",
+        language: "pl",
+        name: "Polish",
+        file: "pl.json",
+      },
+      {
         code: "es",
         language: "es",
         name: "Spanish",
