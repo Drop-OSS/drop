@@ -10,6 +10,8 @@ on:
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - ".github/workflows/server-ci.yml"
+      - "Dockerfile"
+      - ".dockerignore"
   pull_request:
     branches: [develop]
     paths:
@@ -19,6 +21,8 @@ on:
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
       - ".github/workflows/server-ci.yml"
+      - "Dockerfile"
+      - ".dockerignore"
 
 permissions:
   contents: read
@@ -69,3 +73,45 @@ jobs:
       - name: Lint
         working-directory: server
         run: pnpm run lint
+
+  smoke:
+    name: Smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: drop:smoke
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Start Postgres
+        run: |
+          docker network create droptest
+          docker run -d --name drop-db --network droptest \
+            -e POSTGRES_PASSWORD=drop -e POSTGRES_USER=drop -e POSTGRES_DB=drop postgres:alpine
+          timeout 60 bash -c 'until docker exec drop-db pg_isready -h localhost -U drop; do sleep 1; done'
+
+      - name: Start Drop
+        run: |
+          docker run -d --name drop --network droptest -e \
+            DATABASE_URL=postgres://drop:drop@drop-db:5432/drop -p 3000:3000 drop:smoke
+
+      - name: Wait for Drop
+        run: timeout 120 bash -c 'until curl -sf http://localhost:3000/api/v1; do sleep 1; done'
+
+      - name: Check endpoints
+        run: |
+          curl -sSf http://localhost:3000/api/v1
+          curl -sSf -o /dev/null http://localhost:3000/auth/signin
+
+      - name: Drop logs
+        if: failure()
+        run: |
+          docker logs drop
+          docker logs drop-db
