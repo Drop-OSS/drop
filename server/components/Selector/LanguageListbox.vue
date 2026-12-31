@@ -130,6 +130,8 @@ function localeToEmoji(local: string): string {
       return "🇪🇸";
     case "it":
       return "🇮🇹";
+    case "pl":
+      return "🇵🇱";
     case "zh":
       return "🇨🇳";
     case "zh-tw":
