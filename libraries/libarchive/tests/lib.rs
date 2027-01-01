@@ -1,4 +1,5 @@
 extern crate libarchive_drop;
+extern crate tempfile;
 
 pub mod util;
 
@@ -36,11 +37,9 @@ fn read_archive_from_stream() {
     match builder.open_stream(f) {
         Ok(mut reader) => {
             assert_eq!(reader.header_position(), 0);
+            let dir = tempfile::tempdir().unwrap();
             let writer = writer::Disk::new();
-            let count = writer
-                .write(&mut reader, Some("/opt/bldr/fucks"))
-                .ok()
-                .unwrap();
+            let count = writer.write(&mut reader, dir.path().to_str()).ok().unwrap();
             assert_eq!(count, 14);
             assert_eq!(reader.header_position(), 1024);
             assert_eq!(4, 4);
@@ -59,8 +58,9 @@ fn extracting_from_file() {
     builder.support_filter(ReadFilter::All).ok();
     let mut reader = builder.open_file(tar).ok().unwrap();
     println!("{:?}", reader.header_position());
+    let dir = tempfile::tempdir().unwrap();
     let writer = writer::Disk::new();
-    writer.write(&mut reader, None).ok();
+    writer.write(&mut reader, dir.path().to_str()).ok();
     println!("{:?}", reader.header_position());
     assert_eq!(4, 4)
 }
@@ -75,9 +75,10 @@ fn extracting_an_archive_with_options() {
     println!("{:?}", reader.header_position());
     let mut opts = archive::ExtractOptions::new();
     opts.add(archive::ExtractOption::Time);
+    let dir = tempfile::tempdir().unwrap();
     let writer = writer::Disk::new();
     writer.set_options(&opts).ok();
-    writer.write(&mut reader, None).ok();
+    writer.write(&mut reader, dir.path().to_str()).ok();
     println!("{:?}", reader.header_position());
     assert_eq!(4, 4)
 }
@@ -90,10 +91,11 @@ fn extracting_a_reader_twice() {
     builder.support_filter(ReadFilter::All).ok();
     let mut reader = builder.open_file(tar).ok().unwrap();
     println!("{:?}", reader.header_position());
+    let dir = tempfile::tempdir().unwrap();
     let writer = writer::Disk::new();
-    writer.write(&mut reader, None).ok();
+    writer.write(&mut reader, dir.path().to_str()).ok();
     println!("{:?}", reader.header_position());
-    match writer.write(&mut reader, None) {
+    match writer.write(&mut reader, dir.path().to_str()) {
         Ok(_) => println!("oops"),
         Err(_) => println!("nice"),
     }
