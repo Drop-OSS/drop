@@ -157,6 +157,10 @@ impl Disk {
         let mut size = 0;
         let mut offset = 0;
 
+        // libarchive doesn't return the number of bytes written on EOF, so we add it up ourselves
+        // https://github.com/libarchive/libarchive/blob/v3.8.11/libarchive/archive_read_data.3#L82-L84
+        let mut total_size = 0;
+
         unsafe {
             loop {
                 match ffi::archive_read_data_block(
@@ -165,13 +169,14 @@ impl Disk {
                     &mut size,
                     &mut offset,
                 ) {
-                    ffi::ARCHIVE_EOF => return Ok(size),
+                    ffi::ARCHIVE_EOF => return Ok(total_size),
                     ffi::ARCHIVE_OK => {
                         if ffi::archive_write_data_block(self.handle, buff, size, offset)
                             != ffi::ARCHIVE_OK as isize
                         {
                             return Err(ArchiveError::from(self as &dyn Handle));
                         }
+                        total_size += size;
                     }
                     _ => return Err(ArchiveError::from(reader as &dyn Handle)),
                 }
