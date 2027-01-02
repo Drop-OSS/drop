@@ -57,7 +57,8 @@ pub trait Reader: Handle {
             match ffi::archive_read_data_block(self.handle(), &mut buff, &mut size, &mut offset) {
                 ffi::ARCHIVE_EOF => Ok(None),
                 ffi::ARCHIVE_OK => {
-                    if buff != ptr::null() {
+                    // libarchive can return empty blocks in the middle of an entry, so we skip them
+                    if buff != ptr::null() && size > 0 {
                         Ok(Some(slice::from_raw_parts(buff as *const u8, size)))
                     } else {
                         return self.read_block();
